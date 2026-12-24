@@ -72,7 +72,8 @@ export function CrosswordGrid({
         gap: 3,
         width: '100%',
         maxWidth: 560,
-        aspectRatio: `${cols} / ${rows}`,
+        // Lets the letters below scale with the grid (cqw). Height comes from the square cells.
+        containerType: 'inline-size',
       }}
     >
       {grid.map((row, r) =>
@@ -97,7 +98,11 @@ export function CrosswordGrid({
                 justifyContent: 'center',
                 fontFamily: 'var(--display)',
                 fontWeight: 700,
-                fontSize: 'clamp(12px, 2.6vw, 20px)',
+                // Sized from the column width so a letter can never stretch its square.
+                fontSize: `min(20px, ${60 / cols}cqw)`,
+                lineHeight: 1,
+                minWidth: 0,
+                minHeight: 0,
                 cursor: 'pointer',
                 padding: 0,
                 aspectRatio: '1 / 1',
@@ -107,9 +112,10 @@ export function CrosswordGrid({
                 <span
                   style={{
                     position: 'absolute',
-                    top: 2,
-                    left: 3,
-                    fontSize: '0.32em',
+                    top: 1,
+                    left: 2,
+                    fontSize: '0.4em',
+                    lineHeight: 1,
                     fontFamily: 'var(--body)',
                     fontWeight: 600,
                     color: 'var(--paper-dim)',

@@ -35,9 +35,9 @@ app/
 ```bash
 cd app
 npm install
-cp .env.example .env          # already points at a local SQLite file, no setup needed
+cp .env.example .env          # then put your Neon connection string in .env
 npx prisma generate
-npx prisma db push            # creates dev.db with the Song/Puzzle/PuzzleEntry tables
+npx prisma db push            # creates the Song/Puzzle/PuzzleEntry tables
 npm run import:songs -- songs.csv   # your song library — see format below
 npm run dev                   # http://localhost:3000
 ```
@@ -62,11 +62,7 @@ You mentioned your songs live at `D:\tune` — that's a path on your own compute
 
 **Frontend + API (this whole app):** push to GitHub, import into [Vercel](https://vercel.com/new), done — Vercel builds Next.js automatically.
 
-**Database:** SQLite's local file won't persist on Vercel's serverless functions. Before deploying:
-1. Create a free Postgres database on [Neon](https://neon.tech) or [Supabase](https://supabase.com).
-2. In `prisma/schema.prisma`, change `provider = "sqlite"` to `provider = "postgresql"`.
-3. Set `DATABASE_URL` in Vercel's project settings to the Postgres connection string.
-4. Run `npx prisma db push` once (locally, pointed at the prod `DATABASE_URL`) to create the tables, then run the importer against it the same way.
+**Database:** the app uses Postgres (Neon). In Vercel, set the project's Root Directory to `app` and add `DATABASE_URL` with your Neon connection string. If you point it at a new, empty database, run `npx prisma db push` and then the importer once.
 
 ## Copyright note
 

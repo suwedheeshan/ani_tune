@@ -1,13 +1,12 @@
 // Prisma schema for AniTune
-// Dev uses SQLite (zero setup). For production, switch provider to "postgresql"
-// and point DATABASE_URL at your Railway/Render/Vercel Postgres instance.
+// Postgres (Neon). Set DATABASE_URL in .env locally and in Vercel project settings.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
