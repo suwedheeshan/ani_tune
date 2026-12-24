@@ -1,0 +1,58 @@
+:root {
+  --ink: #12121c;
+  --surface: #1b1b2e;
+  --surface-raised: #232338;
+  --line: #33334a;
+  --paper: #f1ede4;
+  --paper-dim: #b9b6c4;
+  --coral: #ff4d6d;
+  --coral-dim: #7a2534;
+  --cyan: #3fe8d8;
+  --cyan-dim: #1f5c56;
+
+  --display: 'Big Shoulders Display', sans-serif;
+  --body: 'Manrope', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 15% -10%, rgba(255, 77, 109, 0.12), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(63, 232, 216, 0.08), transparent 40%);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Below this width the panel wraps under the clue lists, so pin it to the bottom of the screen. */
+@media (max-width: 851px) {
+  .now-playing {
+    top: auto !important;
+    bottom: 8px;
+  }
+}

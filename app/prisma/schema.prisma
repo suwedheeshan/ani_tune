@@ -1,0 +1,68 @@
+// Prisma schema for AniTune
+// Dev uses SQLite (zero setup). For production, switch provider to "postgresql"
+// and point DATABASE_URL at your Railway/Render/Vercel Postgres instance.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// One row per anime song in your library (imported from your CSV).
+model Song {
+  id          String   @id @default(cuid())
+  title       String // e.g. "Gurenge"
+  artist      String // e.g. "LiSA"  <-- typically what players type as the crossword answer
+  animeName   String // e.g. "Demon Slayer: Kimetsu no Yaiba"
+  role        String // "OP" | "ED" | "INSERT"
+  searchTerm  String // sent to iTunes Search API, e.g. "LiSA Gurenge"
+
+  itunesTrackId String?
+  previewUrl     String? // 30s m4a clip from iTunes, null if none found
+  artworkUrl     String?
+  durationMs     Int?
+
+  // crossword answer derived from `artist` (or `title`, configurable at import time),
+  // normalized: uppercase, A-Z only, so it fits cleanly in a grid.
+  answer      String
+  difficulty  Int      @default(2) // 1 easy - 3 hard, used to balance daily puzzles
+
+  lastUsedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  entries     PuzzleEntry[]
+
+  @@unique([title, artist])
+  @@index([answer])
+}
+
+model Puzzle {
+  id        String   @id @default(cuid())
+  date      String   @unique // "YYYY-MM-DD", one puzzle per day
+  theme     String // e.g. "Shonen Openings"
+  rows      Int
+  cols      Int
+  createdAt DateTime @default(now())
+
+  entries   PuzzleEntry[]
+}
+
+// A single placed word ("entry") within a puzzle's grid.
+model PuzzleEntry {
+  id          String   @id @default(cuid())
+  puzzle      Puzzle   @relation(fields: [puzzleId], references: [id])
+  puzzleId    String
+  song        Song     @relation(fields: [songId], references: [id])
+  songId      String
+
+  answer      String // normalized answer letters, duplicated from Song.answer at generation time
+  direction   String // "ACROSS" | "DOWN"
+  row         Int // 0-indexed start row
+  col         Int // 0-indexed start col
+  clueNumber  Int
+
+  @@index([puzzleId])
+}
